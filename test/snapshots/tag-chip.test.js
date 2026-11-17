@@ -48,7 +48,7 @@ describe('tag chip snapshots', () => {
     expect(html).toContain(`href="/timeline/${tag}/"`);
     expect(html).toMatch(new RegExp(`#${tag} \\(\\d+\\)`));
     expect(html).toMatchInlineSnapshot(
-      `"<a class="timeline-relationship mr2 mb2" href="/timeline/timeline-page/">#timeline-page (2)</a>"`,
+      `"<a class="timeline-relationship" href="/timeline/timeline-page/">#timeline-page (2)</a>"`,
     );
   });
 

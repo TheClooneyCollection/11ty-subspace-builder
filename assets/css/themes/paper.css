@@ -74,3 +74,11 @@ html[data-theme="paper"] .theme-art span { background:none; border-block:1px sol
 html[data-theme="paper"] .timeline-content pre { max-width:100%; overflow-x:auto; background:var(--surface); padding:1rem; border:1px solid var(--rule); font-size:.9rem; }
 html[data-theme="paper"] .timeline-content img { max-width:100%; height:auto; }
 html[data-theme="paper"] .timeline-content table { display:block; max-width:100%; overflow-x:auto; }
+
+/* Timeline uses the viewport center, including the header and reading column. */
+html[data-theme="paper"] .site-shell--timeline .site-header { margin-inline:5.9rem; }
+html[data-theme="paper"] .site-shell--timeline [data-region=main] { padding-inline:5.9rem; }
+@media(max-width:599px) {
+ html[data-theme="paper"] .site-shell--timeline .site-header { margin-inline:2.3rem; }
+ html[data-theme="paper"] .site-shell--timeline [data-region=main] { padding-inline:2.3rem; }
+}

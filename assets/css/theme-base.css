@@ -40,8 +40,11 @@ html.theme .bg-white-20{background:var(--surface)}
 .article-body table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:1.5rem 0}
 .article-body th,.article-body td{padding:.65rem .9rem;border:1px solid var(--rule);text-align:left}
 .article-body blockquote{margin:1.5rem 0;padding:.5rem 1.3rem;border-left:4px solid var(--accent);background:var(--surface)}
-/* Keep the reading-width feed centered; preserve the three sci-fi skins' existing alignment. */
-html.theme:not([data-theme=starship],[data-theme=retro-futurist],[data-theme=holo]) .timeline-feed{margin-inline:auto}
+/* Timeline feed, heading, topics and detail content share the page's center. */
+.timeline-feed,.timeline-detail,.timeline-main>header,.timeline-main>.timeline-thread{max-width:48rem;margin-inline:auto}
+.timeline-feed>h1{text-align:center}
+.timeline-featured-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;width:fit-content;max-width:100%;margin-inline:auto}
+.timeline-detail{display:block;overflow-wrap:anywhere}
 .timeline-entry{border-color:var(--rule)}
 .timeline-type{display:inline-block;font-family:var(--tag-font);font-size:.8rem;line-height:1.4;padding:.2rem .5rem;border:1px solid var(--rule);border-radius:var(--radius);background:var(--surface);color:var(--accent)}
 .timeline-topline{gap:.7rem;flex-wrap:wrap}

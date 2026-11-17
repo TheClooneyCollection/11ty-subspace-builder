@@ -23,11 +23,11 @@ eleventyComputed:
 
   {% if featuredTimelineTags | length and timelineTagArchives | length %}
     <nav class="mb4" aria-label="{{ timelineUi.featuredTopicsAriaLabel }}">
-      <div class="flex flex-wrap">
+      <div class="timeline-featured-tags">
         {% for featuredTag in featuredTimelineTags %}
           {% for archive in timelineTagArchives %}
             {% if archive.tag == featuredTag %}
-              <a class="timeline-relationship mr2 mb2" href="/timeline/{{ archive.slug }}/">#{{ archive.tag }} ({{ archive.entries | length }})</a>
+              <a class="timeline-relationship" href="/timeline/{{ archive.slug }}/">#{{ archive.tag }} ({{ archive.entries | length }})</a>
             {% endif %}
           {% endfor %}
         {% endfor %}

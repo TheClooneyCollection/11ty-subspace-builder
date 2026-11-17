@@ -26,7 +26,7 @@ layout: layouts/base.njk
 {% set timelineEarlierThread = currentTimelineEntry | timelineEarlierThreadEntries(timelineEntries) if currentTimelineEntry else [] %}
 {% set timelineFollowUpTree = currentTimelineEntry | timelineDescendantTree(timelineEntries, 2) if currentTimelineEntry else [] %}
 
-<div class="site-shell sans-serif">
+<div class="site-shell sans-serif{% if isTimelinePage %} site-shell--timeline{% endif %}">
   {% if isTimelinePage %}
     {{ renderTimelineStyles() }}
   {% endif %}
@@ -150,7 +150,7 @@ layout: layouts/base.njk
   </header>
   <div class="site-content">
     <!-- Main content -->
-    <main data-region="main" class="w-100 w-75-ns pa4 lh-copy">{% include "components/translation-notice.njk" %}
+    <main data-region="main" class="w-100 w-75-ns pa4 lh-copy{% if isTimelinePage %} timeline-main{% endif %}">{% include "components/translation-notice.njk" %}
       {% if showPostHeader %}
         <header class="mb4">
           {% if page.date %}
@@ -187,6 +187,8 @@ layout: layouts/base.njk
           {% if articleParts.toc %}<aside class="article-toc">{{ articleParts.toc | safe }}</aside>{% endif %}
           <heading-anchors class="article-body">{{ articleParts.body | safe }}</heading-anchors>
         </div>
+      {% elif currentTimelineEntry %}
+        <article class="timeline-detail"><heading-anchors>{{ content | safe }}</heading-anchors></article>
       {% else %}
         <heading-anchors>{{ content | safe }}</heading-anchors>
       {% endif %}

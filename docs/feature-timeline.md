@@ -18,10 +18,12 @@ It supports:
 
 ## Feed layout
 
-The main feed uses a centered, 48rem-wide `.timeline-feed` within the shared
-main container. Starship, Retro sci-fi and Halo retain their existing feed
-alignment. This does not change entry detail pages or archive layouts; on
-narrow screens the feed continues to fill the available content width.
+The main feed and entry detail content share a centered, maximum 48rem reading
+column in every theme. The feed title text and featured-topic group are centered
+as well. Paper uses equal horizontal header margins and main padding on timeline
+pages so the reading column aligns with both the header and the viewport. On
+narrow screens the column shrinks to the available content width. Entry body
+text keeps its normal reading alignment.
 
 ## Source Content
 
