@@ -1,8 +1,15 @@
 # Releases
 
-Releases are managed by `release-please` through `.github/workflows/release-please.yml`.
+Releases are prepared manually from Conventional Commits on `main`.
 
-- Push Conventional Commits to `main`: `feat:` triggers a minor release, `fix:` a patch release, and `feat!:` or a `BREAKING CHANGE:` footer a major release.
-- When release-worthy commits land, `release-please` opens or updates a release PR that bumps `package.json` and `package-lock.json` and maintains `CHANGELOG.md`.
-- Merging that PR creates the Git tag and the GitHub release.
-- Only `feat` and `fix` commits (and breaking changes) appear in the changelog. `docs:`, `test:`, `chore:` and commits with any other prefix are left out, so give a reader-visible change a `feat:` or `fix:` prefix.
+- Review commits since the last release: `feat:` calls for a minor release,
+  `fix:` a patch release, and `feat!:` or a `BREAKING CHANGE:` footer a major release.
+- Update the version in `package.json` and `package-lock.json`, and add the
+  release section to `CHANGELOG.md`. Preserve the existing changelog history.
+- Run `npm test`, `npm run build`, and `npm run test:e2e` before committing
+  the release preparation as `chore: release vX.Y.Z`.
+- After release approval, create the annotated `vX.Y.Z` tag, push `main` and
+  the tag together, and publish the GitHub release with its notes and compare link.
+
+Pushing ordinary commits does not create a release PR, tag, or GitHub release.
+`CHANGELOG.md` remains tracked and excluded from the generated site.
