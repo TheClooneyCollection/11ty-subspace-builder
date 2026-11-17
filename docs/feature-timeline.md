@@ -16,6 +16,13 @@ It supports:
 - ISO calendar week archive pages
 - parent/child relationships between timeline entries
 
+## Feed layout
+
+The main feed uses a centered, 48rem-wide `.timeline-feed` within the shared
+main container. Starship, Retro sci-fi and Halo retain their existing feed
+alignment. This does not change entry detail pages or archive layouts; on
+narrow screens the feed continues to fill the available content width.
+
 ## Source Content
 
 Timeline entries live in `timeline/` as Markdown files. Bundled examples live in
