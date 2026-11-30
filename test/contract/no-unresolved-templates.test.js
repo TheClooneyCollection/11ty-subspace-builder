@@ -1,3 +1,4 @@
+import { fixtureOutput } from '../fixtures/site.js';
 import { describe, it, expect, beforeAll } from 'vitest';
 import path from 'node:path';
 import { ensureSiteBuilt, walkSiteHtml } from '../helpers/build-once.js';
@@ -11,7 +12,7 @@ import { parseFile, selectAll } from '../helpers/parse.js';
 const UNRESOLVED_INTERPOLATION = /\{\{[^}]{1,200}\}\}/;
 const UNRESOLVED_TAG = /\{%[^%]{1,200}%\}/;
 
-const SITE_DIR = path.resolve('_site');
+const SITE_DIR = fixtureOutput();
 
 const stripIgnoredNodes = (root) => {
   for (const sel of ['code', 'pre', 'script', 'style']) {

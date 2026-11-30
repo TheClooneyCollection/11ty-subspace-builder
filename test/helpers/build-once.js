@@ -1,14 +1,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fixtureOutput } from '../fixtures/site.js';
 
 const SITE_DIRS = {
-  prod: path.resolve('_site'),
-  dev: path.resolve('_site-dev'),
+  prod: fixtureOutput(),
+  dev: fixtureOutput('dev'),
 };
 
 const getNormalizedMode = (mode = 'prod') => (mode === 'dev' ? 'dev' : 'prod');
 
-// _site is built once by test/helpers/global-setup.js before any worker
+// The isolated fixture is built once by test/helpers/global-setup.js before any worker
 // starts. This function exists for backward compatibility with test files
 // that call it inside beforeAll; it is a no-op.
 export const ensureSiteBuilt = async () => {};

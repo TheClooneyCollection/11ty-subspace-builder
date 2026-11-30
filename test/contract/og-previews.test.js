@@ -1,3 +1,4 @@
+import { fixtureRoot } from '../fixtures/site.js';
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -48,7 +49,7 @@ describe('development sharing-card previews', () => {
         fs.writeFileSync(target, 'previous development output');
       }
       execFileSync(process.execPath, ['node_modules/@11ty/eleventy/cmd.cjs', '--output', output], {
-        env: { ...process.env, ELEVENTY_ENV: 'production' }, stdio: 'pipe', timeout: 60000,
+        cwd: fixtureRoot, env: { ...process.env, ELEVENTY_ENV: 'production' }, stdio: 'pipe', timeout: 60000,
       });
       for (const file of previews) expect(fs.existsSync(path.join(output, file)), file).toBe(false);
       expect(fs.existsSync(path.join(output, 'assets/og/posts--samples--draft-chinese-og-check.png'))).toBe(true);

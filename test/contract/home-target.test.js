@@ -1,5 +1,5 @@
+import { fixturePath } from '../fixtures/site.js';
 import fs from 'node:fs';
-import path from 'node:path';
 import { describe, it, expect, beforeAll } from 'vitest';
 import yaml from 'yaml';
 import {
@@ -15,7 +15,7 @@ const HOME_ELIGIBLE = {
 };
 
 const readHomeTarget = () => {
-  const raw = fs.readFileSync(path.resolve('_data/site.yaml'), 'utf8');
+  const raw = fs.readFileSync(fixturePath('_data/site.yaml'), 'utf8');
   const parsed = yaml.parse(raw) || {};
   return parsed.home?.target || 'blog';
 };

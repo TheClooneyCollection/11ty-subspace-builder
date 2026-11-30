@@ -1,13 +1,13 @@
+import { fixturePath } from '../fixtures/site.js';
 import { beforeAll, describe, expect, it } from 'vitest';
 import fs from 'node:fs';
-import path from 'node:path';
 import yaml from 'js-yaml';
 import { ensureSiteBuilt } from '../helpers/build-once.js';
 import { parsePage, selectAll, textOf } from '../helpers/parse.js';
 
 const loadProjects = () =>
   yaml.load(
-    fs.readFileSync(path.resolve('_data/projects.yaml'), 'utf8'),
+    fs.readFileSync(fixturePath('_data/projects.yaml'), 'utf8'),
   );
 
 describe('/projects/', () => {

@@ -1,3 +1,4 @@
+import { fixtureOutput } from '../fixtures/site.js';
 import { describe, it, expect, beforeAll } from 'vitest';
 import { ensureSiteBuilt, walkSiteHtml } from '../helpers/build-once.js';
 import { parseFile, selectAll } from '../helpers/parse.js';
@@ -8,7 +9,7 @@ import path from 'node:path';
 // don't require visible text. Otherwise, every `<a>` must have at least some
 // visible text in its descendants.
 
-const SITE_DIR = path.resolve('_site');
+const SITE_DIR = fixtureOutput();
 
 const hasAccessibleAltContent = (anchor) => {
   if (anchor.getAttribute('aria-label')?.trim()) return true;

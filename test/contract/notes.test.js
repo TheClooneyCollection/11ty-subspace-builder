@@ -1,3 +1,4 @@
+import { fixturePath } from '../fixtures/site.js';
 import { describe, it, expect, beforeAll } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,7 +9,7 @@ import { parsePage, selectAll, textOf } from '../helpers/parse.js';
 // Collect public notes recursively, including the bundled sample namespace.
 // Each hidden/ directory inherits hidden:true from its directory data.
 const collectVisibleNotes = () => {
-  const root = path.resolve('notes');
+  const root = fixturePath('notes');
   const visible = [];
   for (const entry of fs.readdirSync(root, { withFileTypes: true, recursive: true })) {
     if (!entry.isFile() || !entry.name.endsWith('.md')) continue;

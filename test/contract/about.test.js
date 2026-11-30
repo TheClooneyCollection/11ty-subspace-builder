@@ -1,12 +1,12 @@
+import { fixturePath } from '../fixtures/site.js';
 import { describe, it, expect, beforeAll } from 'vitest';
 import fs from 'node:fs';
-import path from 'node:path';
 import yaml from 'js-yaml';
 import { ensureSiteBuilt } from '../helpers/build-once.js';
 import { parsePage, selectAll, textOf } from '../helpers/parse.js';
 
 const me = yaml.load(
-  fs.readFileSync(path.resolve('_data/me.yaml'), 'utf8'),
+  fs.readFileSync(fixturePath('_data/me.yaml'), 'utf8'),
 );
 
 describe('contract — /about/', () => {

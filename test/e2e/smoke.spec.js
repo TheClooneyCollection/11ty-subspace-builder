@@ -8,8 +8,7 @@ import { test, expect } from '@playwright/test';
  * - actual link navigation
  *
  * The site is served by Playwright's webServer (see playwright.config.js)
- * against the prebuilt `_site` directory. Run `npm test` or `npm run build`
- * first if `_site` does not exist.
+ * against a sample-enabled fixture built before the Playwright web server starts.
  */
 
 const RELATIONAL_TIMELINE_PATH = '/timeline/2026-04-16-published-relational-timeline-entry/';

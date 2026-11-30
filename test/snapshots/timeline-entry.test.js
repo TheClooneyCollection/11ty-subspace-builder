@@ -1,13 +1,13 @@
+import { fixturePath } from '../fixtures/site.js';
 import { beforeAll, describe, expect, it } from 'vitest';
 import fs from 'node:fs';
-import path from 'node:path';
 import yaml from 'js-yaml';
 import { ensureSiteBuilt } from '../helpers/build-once.js';
 import { parsePage, selectAll, textOf } from '../helpers/parse.js';
 import { normalizeFragment } from '../helpers/normalize-html.js';
 
 const loadTimeline = () =>
-  yaml.load(fs.readFileSync(path.resolve('_data/timeline.yaml'), 'utf8'));
+  yaml.load(fs.readFileSync(fixturePath('_data/timeline.yaml'), 'utf8'));
 
 const findEntryByHref = (document, href) => {
   const articles = selectAll(document, 'article.timeline-entry');

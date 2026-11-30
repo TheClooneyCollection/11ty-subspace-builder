@@ -1,6 +1,6 @@
+import { fixturePath } from '../fixtures/site.js';
 import { beforeAll, describe, expect, it } from 'vitest';
 import fs from 'node:fs';
-import path from 'node:path';
 import yaml from 'js-yaml';
 import {
   ensureSiteBuilt,
@@ -9,7 +9,7 @@ import {
 import { parsePage, selectAll, textOf } from '../helpers/parse.js';
 
 const loadSeries = () =>
-  yaml.load(fs.readFileSync(path.resolve('_data/series.yaml'), 'utf8'));
+  yaml.load(fs.readFileSync(fixturePath('_data/series.yaml'), 'utf8'));
 const DEV_MODE = { mode: 'dev' };
 
 describe('/series/', () => {

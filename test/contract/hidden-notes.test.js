@@ -1,3 +1,4 @@
+import { fixturePath } from '../fixtures/site.js';
 import { describe, it, expect, beforeAll } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,11 +17,11 @@ import { parsePage, selectAll, textOf } from '../helpers/parse.js';
 // not appear in the index even though its individual page is still rendered.
 
 const sidebarNav = yaml.load(
-  fs.readFileSync(path.resolve('_data/sidebarNav.yaml'), 'utf8'),
+  fs.readFileSync(fixturePath('_data/sidebarNav.yaml'), 'utf8'),
 );
 
 const collectHiddenNotesOnDisk = () => {
-  const root = path.resolve('notes/samples/hidden');
+  const root = fixturePath('notes/samples/hidden');
   if (!fs.existsSync(root)) return [];
   const items = [];
   for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
