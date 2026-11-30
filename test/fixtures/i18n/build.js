@@ -80,6 +80,8 @@ export function buildI18nFixture({
     const site = yaml.load(
       fs.readFileSync(path.join(root, '_data/site.yaml'), 'utf8'),
     );
+    site.sampleContent = true;
+    site.series = { ...site.series, defaultSort: 'curated' };
     site.title = 'Fixture English Site';
     site.description = 'Fixture English description';
     site.home = { target: homeTarget };

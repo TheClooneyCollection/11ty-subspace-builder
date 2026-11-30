@@ -66,6 +66,7 @@ const createRecordingConfig = () => {
 
   const noop = () => recorder;
   const recorder = {
+    ignores: new Set(),
     addCollection(name, fn) {
       collections.set(name, fn);
       return recorder;
