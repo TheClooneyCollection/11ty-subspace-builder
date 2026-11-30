@@ -30,6 +30,7 @@ export function prepareSiteFixture() {
     fs.copyFileSync(path.join(root, collection, `${collection}.11tydata.js`),
       fixturePath(collection, `${collection}.11tydata.js`));
   }
+  fs.cpSync(fixtureSourcePath('src'), fixturePath('src'), { recursive: true });
   fs.cpSync(fixtureDataPath(), fixturePath('_data'), { recursive: true });
   fs.copyFileSync(path.join(root, '_data/themes.yaml'), fixturePath('_data/themes.yaml'));
   const site = yaml.load(fs.readFileSync(fixturePath('_data/site.yaml'), 'utf8'));
