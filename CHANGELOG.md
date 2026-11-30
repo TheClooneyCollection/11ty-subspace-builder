@@ -1,17 +1,33 @@
 # Changelog
 
-## Unreleased
+## [2.0.0](https://github.com/TheClooneyCollection/11ty-subspace-builder/compare/v1.41.0...v2.0.0) (2026-11-30)
 
-### Fixes
+### ⚠ BREAKING CHANGES
 
-* **og:** normalize unsupported typographic spacing and hyphens, report missing font glyphs with source pages, and fit English and Chinese titles to their actual layout space without silent clipping.
-* **theme:** use `0.7s` duration and `8px` blur when fade settings are omitted, matching the sample configuration.
+* The default share card is now light Retro sci-fi. To keep the previous v3 design, set ogImage.style: classic in _data/site.yaml.
 
 ### Features
 
-* **og:** change the default share card to light Retro sci-fi. Downstream sites can keep the previous v3 design with `ogImage.style: classic` in `_data/site.yaml`. Add eight selectable styles, page `ogStyle` overrides, series selection through `ogSeries`, and separate Chinese cards.
-* **og:** add development-only `/og/` gallery and draft style comparison post; production builds omit the showcase and its rendering work.
-* **og:** invalidate generated cards when their normalized data, template sources, fonts or renderer versions change. See [OG images](docs/og-images.md) for configuration, font licenses and reference rendering costs.
+* **theme:** introduce the v2 token-driven theme system, reader theme picker, persistent Simple/Fun preferences, legacy ID mapping, configurable crossfades and optional midpoint blur, peek previews and development-only theme share links. Default to Fun with Soft Glass.
+* **theme:** support light/dark image pairs with .theme-img-light and .theme-img-dark, shown according to the resolved theme scheme; load the shared stylesheet on every page. See docs/theme-system.md for authoring guidance.
+* **og:** add eight selectable card styles, packaged fonts, per-page ogStyle overrides, ogSeries selection and separate Chinese cards.
+* **og:** add the development-only /og/ gallery and draft style comparison post; production omits the showcase and its rendering work.
+* **og:** invalidate cards when normalized data, template sources, fonts or renderer versions change.
+* **content:** add sampleContent to opt out of bundled examples in posts/samples/, notes/samples/ and timeline/samples/, in development and production, while preserving existing public page URLs.
+* **projects:** add repo-window covers for projects without images and browser-window presentation for the itslam-web cover.
+* **brand:** add the Subspace Builder favicon set.
+* **skills:** add subspace-setup guidance for new sites and upstream updates.
+
+### Fixes
+
+* **timeline:** center the feed, heading and tag row consistently in every theme, including non-sci-fi themes.
+* **og:** normalize unsupported typographic spacing and hyphens, report missing font glyphs with source pages, and measure English and Chinese title layouts before shrinking or ellipsizing to avoid silent clipping.
+* **theme:** bundle theme CSS to prevent flashes; keep picker chrome aligned with the page scheme, preserve readable navigation and introduction order, and keep taps working during transitions. Use 0.7s duration and 8px blur when fade settings are omitted.
+* **starter:** restrict sample cleanup to reserved content folders.
+* **build:** exclude agent instructions from generated site output.
+* **tests:** make rendered content, configuration and snapshot baselines self-contained fixtures; isolate auxiliary fixtures from host content, support sample opt-out, scope snapshots to rendered suites and avoid loading site secrets in Vitest.
+* **ci:** pin the Playwright test runner to Ubuntu 24.04.
+* **release:** remove release-please and switch to the manual release workflow documented in docs/releasing.md; ordinary pushes no longer create release PRs, tags or GitHub releases.
 
 ## [1.41.0](https://github.com/TheClooneyCollection/11ty-subspace-builder/compare/v1.40.1...v1.41.0) (2026-10-04)
 
