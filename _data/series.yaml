@@ -14,6 +14,7 @@
     - /posts/v1.10-1.12-roundup/
     - /posts/v1.13-1.20-roundup/
     - /posts/threaded-timeline-entries/
+    - /posts/v2.0.0-release/
 - id: subspace-surfaces
   title: Subspace Surfaces
   devOnly: true
