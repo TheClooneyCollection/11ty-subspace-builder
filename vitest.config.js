@@ -1,6 +1,8 @@
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
+  // Tests need no site secrets; avoid Vite opening 1Password-mounted dotenv files.
+  envDir: false,
   test: {
     environment: 'node',
     include: ['test/**/*.test.js'],
