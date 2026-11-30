@@ -9,7 +9,9 @@ export default defineConfig({
     // Rendered fixture baselines belong with their fixed inputs. Downstream sites
     // may retain older snapshots of personal content in __snapshots__.
     resolveSnapshotPath: (testPath, extension) =>
-      path.resolve('test/fixtures/site-snapshots', `${path.basename(testPath)}${extension}`),
+      path.dirname(testPath) === path.resolve('test/snapshots')
+        ? path.resolve('test/fixtures/site-snapshots', `${path.basename(testPath)}${extension}`)
+        : path.join(path.dirname(testPath), '__snapshots__', `${path.basename(testPath)}${extension}`),
     include: ['test/**/*.test.js'],
     exclude: ['test/e2e/**', 'test/fixtures/**', 'node_modules/**'],
     testTimeout: 60_000,
