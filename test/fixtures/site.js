@@ -5,6 +5,8 @@ import { spawnSync } from 'node:child_process';
 import yaml from 'js-yaml';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
+export const fixtureSourcePath = (...parts) => path.join(root, 'test/fixtures/site-content', ...parts);
+export const fixtureDataPath = (...parts) => path.join(root, 'test/fixtures/site-data', ...parts);
 export const fixtureRoot = path.join(root, '.cache/test-fixture');
 export const fixturePath = (...parts) => path.join(fixtureRoot, ...parts);
 export const fixtureOutput = (mode = 'prod') => fixturePath(mode === 'dev' ? '_site-dev' : '_site');
@@ -15,25 +17,21 @@ export function prepareSiteFixture() {
   fs.rmSync(fixtureRoot, { recursive: true, force: true });
   fs.mkdirSync(fixtureRoot, { recursive: true });
   for (const name of ['eleventy.config.js', 'package.json', '.eleventyignore', '.gitignore',
-    'lib', '_includes', 'src', '_data', 'assets', 'scripts']) {
+    'lib', '_includes', 'src', 'assets', 'scripts']) {
     fs.cpSync(path.join(root, name), fixturePath(name), { recursive: true,
-      filter: (source) => !source.startsWith(path.join(root, 'assets/og')) &&
-        !['_data/ogImages.json', '_data/ogGallery.json'].some(file => source === path.join(root, file)),
+      filter: (source) => !source.startsWith(path.join(root, 'assets/og')),
     });
   }
   fs.symlinkSync(fs.realpathSync(path.join(root, 'node_modules')), fixturePath('node_modules'), 'dir');
-  // Reuse the shipped sample content and its directory data, excluding personal content.
+  // Content and directory data belong to the tests, even when a downstream
+  // site edits or removes every shipped sample. Keep computed-data code live.
   for (const collection of ['posts', 'notes', 'timeline']) {
-    fs.mkdirSync(fixturePath(collection), { recursive: true });
-    for (const entry of fs.readdirSync(path.join(root, collection), { withFileTypes: true })) {
-      if (entry.name === 'samples' || (entry.isFile() && /\.(json|11tydata\.js)$/.test(entry.name))) {
-        fs.cpSync(path.join(root, collection, entry.name), fixturePath(collection, entry.name), { recursive: true });
-      }
-    }
+    fs.cpSync(fixtureSourcePath(collection), fixturePath(collection), { recursive: true });
+    fs.copyFileSync(path.join(root, collection, `${collection}.11tydata.js`),
+      fixturePath(collection, `${collection}.11tydata.js`));
   }
-  for (const name of ['series.yaml', 'timeline.yaml']) {
-    fs.copyFileSync(path.join(root, 'test/fixtures/site-data', name), fixturePath('_data', name));
-  }
+  fs.cpSync(fixtureDataPath(), fixturePath('_data'), { recursive: true });
+  fs.copyFileSync(path.join(root, '_data/themes.yaml'), fixturePath('_data/themes.yaml'));
   const site = yaml.load(fs.readFileSync(fixturePath('_data/site.yaml'), 'utf8'));
   site.sampleContent = true;
   site.home = { ...site.home, target: 'blog' };
