@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import yaml from 'js-yaml';
+import { fixtureSourcePath, fixtureDataPath } from '../site.js';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 let dependencyRoot = root;
@@ -42,7 +43,6 @@ export function buildI18nFixture({
       'lib',
       '_includes',
       'src',
-      '_data',
       'assets/css',
       'assets/js',
       'assets/images/theme-previews',
@@ -51,6 +51,8 @@ export function buildI18nFixture({
         recursive: true,
       });
     }
+    fs.cpSync(fixtureDataPath(), path.join(dir, '_data'), { recursive: true });
+    fs.copyFileSync(path.join(root, '_data/themes.yaml'), path.join(dir, '_data/themes.yaml'));
     // Resolve installed packages without installing or fetching anything.
     fs.symlinkSync(
       fs.realpathSync(path.join(dependencyRoot, 'node_modules')),
@@ -75,10 +77,11 @@ export function buildI18nFixture({
       'timeline/timeline.json',
       'timeline/timeline.11tydata.js',
     ]) {
-      write(dir, name, fs.readFileSync(path.join(root, name), 'utf8'));
+      write(dir, name, fs.readFileSync(name.endsWith('.11tydata.js')
+        ? path.join(root, name) : fixtureSourcePath(name), 'utf8'));
     }
     const site = yaml.load(
-      fs.readFileSync(path.join(root, '_data/site.yaml'), 'utf8'),
+      fs.readFileSync(fixtureDataPath('site.yaml'), 'utf8'),
     );
     site.sampleContent = true;
     site.series = { ...site.series, defaultSort: 'curated' };

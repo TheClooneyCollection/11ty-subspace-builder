@@ -4,6 +4,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
+import { fixtureSourcePath } from '../fixtures/site.js';
 import { buildI18nFixture } from '../fixtures/i18n/build.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -28,7 +29,7 @@ it('switches samples off across real builds without deleting sources or changing
       fs.copyFileSync(path.join(root, 'package.json'), path.join(dir, 'package.json'));
       fs.copyFileSync(path.join(root, 'scripts/generate-og-images.js'), path.join(dir, 'scripts/generate-og-images.js'));
       for (const name of ['posts/samples/samples.json', 'notes/samples/samples.json', 'notes/samples/hidden/hidden.json', 'timeline/samples/samples.json', 'posts/samples/draft-og-card-styles.md', 'posts/samples/draft-og-card-styles.11tydata.js']) {
-        write(dir, name, fs.readFileSync(path.join(root, name), 'utf8'));
+        write(dir, name, fs.readFileSync(fixtureSourcePath(name), 'utf8'));
       }
       write(dir, 'posts/samples/future/example.md', entry('Sample post'));
       write(dir, 'notes/samples/example-note.md', entry('Sample note'));

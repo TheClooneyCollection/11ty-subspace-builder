@@ -6,7 +6,7 @@
  *   The plan asked for fixture sites built via Eleventy's programmatic API,
  *   reusing the real eleventy.config.js. In practice the real config:
  *
- *     - reads _data/* yaml from the project root (timeline categories,
+ *     - reads _data/* yaml from the isolated site fixture (timeline categories,
  *       site settings)
  *     - reads _includes/* layouts from the project root
  *     - registers an `eleventy.before` hook that always runs an OG image
@@ -42,13 +42,14 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fixturePath } from './site.js';
 import matter from 'gray-matter';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PROJECT_ROOT = path.resolve(__dirname, '..', '..');
-const CONFIG_URL = new URL('../../eleventy.config.js', import.meta.url);
+const CONFIG_URL = pathToFileURL(fixturePath('eleventy.config.js'));
 
 /**
  * Build a chainable recording mock of Eleventy's config object. The real
@@ -141,7 +142,7 @@ const createRecordingConfig = () => {
 let cachedHarness = null;
 
 /**
- * Load eleventy.config.js once and return the captured registrations.
+ * Load the copied production config with test-owned data once and return registrations.
  */
 export const loadHarness = async () => {
   if (cachedHarness) return cachedHarness;

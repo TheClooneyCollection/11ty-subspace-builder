@@ -1,10 +1,11 @@
+import { fixturePath } from '../fixtures/site.js';
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
 
 const readYaml = (relativePath) => {
-  const full = path.resolve(relativePath);
+  const full = fixturePath(relativePath);
   return yaml.load(fs.readFileSync(full, 'utf8'));
 };
 
@@ -70,7 +71,7 @@ describe('data invariants — series.yaml', () => {
         : [];
     return (
       dirs
-        .flatMap((dir) => walk(path.resolve(dir)))
+        .flatMap((dir) => walk(fixturePath(dir)))
         .find((file) => {
           const match = fs
             .readFileSync(file, 'utf8')
@@ -95,9 +96,9 @@ describe('data invariants — series.yaml', () => {
     if (kind === 'posts') {
       const candidates = [];
       // posts/<slug>.md
-      candidates.push(path.resolve('posts', `${slug}.md`));
+      candidates.push(fixturePath('posts', `${slug}.md`));
       // posts/<any subdir>/<slug>.md — walk one level
-      const postsRoot = path.resolve('posts');
+      const postsRoot = fixturePath('posts');
       if (fs.existsSync(postsRoot)) {
         for (const entry of fs.readdirSync(postsRoot, { withFileTypes: true })) {
           if (entry.isDirectory()) {
@@ -110,8 +111,8 @@ describe('data invariants — series.yaml', () => {
 
     if (kind === 'notes') {
       const candidates = [];
-      candidates.push(path.resolve('notes', `${slug}.md`));
-      const notesRoot = path.resolve('notes');
+      candidates.push(fixturePath('notes', `${slug}.md`));
+      const notesRoot = fixturePath('notes');
       if (fs.existsSync(notesRoot)) {
         for (const entry of fs.readdirSync(notesRoot, { withFileTypes: true })) {
           if (entry.isDirectory()) {
@@ -124,7 +125,7 @@ describe('data invariants — series.yaml', () => {
 
     if (kind === 'timeline') {
       const candidates = ['timeline', 'timeline/samples'].map((dir) =>
-        path.resolve(dir, `${slug}.md`),
+        fixturePath(dir, `${slug}.md`),
       );
       return candidates.find((candidate) => fs.existsSync(candidate)) || null;
     }
