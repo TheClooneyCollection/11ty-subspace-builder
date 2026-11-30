@@ -10,6 +10,20 @@ Mode is independent of theme: Auto follows the operating system, Light and Dark 
 
 Preferences use `theme`, `themeMode`, and `themePalette` in localStorage. Storage failures do not prevent rendering or in-session switching. `?theme=swiss&mode=dark` is a non-persistent override. Add `preview=1` to hide switching controls and suppress analytics/comments; `palette=indigo` chooses the Liquid Glass dark palette. Override parameters are removed with `history.replaceState` without reloading.
 
+## Light and dark image pairs
+
+Use two images of the same subject with the shared scheme classes:
+
+```html
+<img class="theme-img-light" src="/assets/images/example-light.png" alt="Example diagram" />
+<img class="theme-img-dark" src="/assets/images/example-dark.png" alt="Example diagram" />
+```
+
+The shared layout loads `assets/css/theme-images.css`. Light mode shows
+`theme-img-light` and hides `theme-img-dark`; dark mode reverses them. The pair
+follows the resolved `html.theme[data-scheme]`, including Auto mode and theme
+changes. Give both alternatives useful alt text.
+
 ## Theme entries
 
 `_data/themes.yaml` is an array. Each entry has `id`, `label`, `scheme` (`light`, `dark`, or `both`), `replaces`, and `tokens`. Each supported scheme supplies `bg`, `ink`, `muted`, `accent`, `rule`, and `surface`; additional keys become custom properties. Common tokens include `font.body`, `font.display`, `font.mono`, and `radius`.
